@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<a class="back" href="{{url_for('index')}}">← بازگشت به داشبورد</a><section class="panel"><p class="eyebrow">ثبت اطلاعات</p><h1>پرونده جدید</h1><p class="muted">اطلاعات دقیق و بدون حدس وارد کن. رمز عبور و کد ورود اینستاگرام را وارد نکن.</p>
+<form method="post" enctype="multipart/form-data" class="formgrid">
+<label>آیدی اینستاگرام<input name="username" placeholder="مثلاً username" required dir="ltr"></label>
+<label>نوع حساب<select name="account_type"><option value="personal">شخصی</option><option value="business">تجاری</option></select></label>
+<label>نوع محدودیت<select name="disable_type"><option value="unknown">نامشخص</option><option value="guidelines">استانداردهای جامعه</option><option value="age">سن / احراز سن</option><option value="intellectual">حق نشر / مالکیت فکری</option><option value="impersonation">جعل هویت</option><option value="other">سایر موارد</option></select></label>
+<label>گزینه Appeal موجود است؟<select name="appeal_available"><option value="unknown">نمی‌دانم</option><option value="yes">بله</option><option value="no">خیر</option></select></label>
+<label>وضعیت اعتراض قبلی<select name="previous_appeal"><option value="none">اعتراضی ثبت نشده</option><option value="pending">در انتظار پاسخ</option><option value="rejected">رد شده</option><option value="approved">پذیرفته شده</option></select></label>
+<label class="full">متن دقیق پیام اینستاگرام<textarea name="message" rows="5" placeholder="پیام نمایش‌داده‌شده را عیناً وارد کن..."></textarea></label>
+<label class="full">تصویر خطا (حداکثر ۸ مگابایت)<input type="file" name="screenshot" accept=".png,.jpg,.jpeg,.webp"></label>
+<div class="full"><button>تحلیل و ایجاد پرونده</button></div></form></section>{% endblock %}

@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Reactiv.AI{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><div class="brand"><span class="mark">R</span><div><b>REACTIV.AI</b><small>Instagram Recovery Case Manager</small></div></div>{% if session.get('logged_in') %}<a class="logout" href="{{ url_for('logout') }}">خروج</a>{% endif %}</header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>این ابزار مستقل است و وابسته به Meta یا Instagram نیست. نتیجه بازیابی تضمین نمی‌شود.</footer></body></html>
